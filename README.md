@@ -1,1 +1,63 @@
 [![Review Assignment Due Date](https://classroom.github.com/assets/deadline-readme-button-22041afd0340ce965d47ae6ef1cefeee28c7c493a6346c4f15d667ab976d596c.svg)](https://classroom.github.com/a/lPRy1kM1)
+
+
+# Con-Map-Track
+
+## Project Overview
+The Convention Map Tracker is a web app that helps people find media or anime or furry conventions around the country and plan their trips easily. Instead of having to check multiple websites for details, prices, and directions, this app puts everything together in one place to make it easy for the user. Users can see how far a convention is from them, how many attendees were there last year (to get an idea of how many might go), and even get rough cost estimates for gas, plane tickets, and nearby hotels. The goal is to make it simple for anyone who likes going to conventions like anime, gaming, or comic cons to see what’s happening and decide if they can afford the trip.
+
+The app’s main purpose is to take the stress out of travel planning, give an easier alternative to encourage you to go to the convention. Most con attendees have to check different sites for info on tickets, hotels, and transportation, and that can be time-consuming and discouraging. With this tracker, they’ll be able to type in their location and see all upcoming conventions, travel distances, and estimated costs that is around them. The data will pull from simple sources at first, probably stored in JSON or a basic database, or possibly install a web scraper to pull data from sites to constantly update. The project will also use location-based data to calculate travel distance and cost, a different version of Google Maps.
+
+The key stakeholders for this project include convention attendees, event organizers to fund these. If the app were ever made public, travel agencies and advertisers could also become stakeholders since it would be an app for everyone. The main focus right now is to show I can design and build a working app using solid software planning and Agile methods. This means breaking the work into clear sprints, following a backlog, and keeping things organized in GitHub and on each desktop.
+
+There are a few risks I already know about. The first is the limited time for development, since this project only spans eight weeks. Gathering real data could also take longer than expected, especially for accurate pricing and such (Thus my web scraper idea could be implemented). Another challenge will be making sure the app looks good and runs well on both desktop and mobile. I plan to manage these risks by keeping the features realistic focusing first on convention lookup, map display, and simple cost estimation before adding anything fancy. I’ll also make sure to test often, and update based on what works best.
+
+For the success criteria, I’ll know I’ve met my goals when the app can show conventions with distance, cost, and attendance info (Probably when you hover your mouse over the location or distance line). The travel estimate feature should give users a general idea of what it would cost to drive or fly to that event. The interface should load fast and show accurate data. Each feature will match a user story from the backlog, and the whole app will be managed through version control on GitHub with proper commits, branches, and documentation. If all those parts work together smoothly by the end, I’ll consider it a success.
+
+I’m keeping this project ambitious enough to show real-world application. By the end, I’ll have something useful that ties together data, mapping, and cost estimation all while following the Agile process. I honestly think this could be very doable and it could serve a lot of purpose for today’s societal needs.
+
+---
+
+## Two-Sprint Plan
+
+| Sprint | Weeks | Focus | Tasks | Goal |
+|--------|--------|--------|--------|------|
+| **Sprint 1** | Weeks 2–4 | Setup and Core Features | Create GitHub repo and file structure<br> Build homepage and map interface (Google Maps or Mapbox API sounds good)<br> Add search function for conventions<br> Display convention markers on the map<br>• Store basic data in JSON or database | Have a working prototype that shows conventions and distance from the user. |
+| **Sprint 2** | Weeks 5–7 | Enhancements and Integration | Add travel cost estimation (car and flight)<br> Include nearby hotel listings<br>• Show attendance from previous year<br>• Improve mobile design<br> Conduct testing and fix bugs | A working version ready for demo with realistic data and smooth performance. |
+
+**Additional Timeline:**
+- **Week 1:** Planning, research, and writing the project charter.  
+- **Week 8:** Final testing, bug fixes, and submission.
+
+---
+
+## Personal Backlog - User Stories
+
+| ID | User Story | Acceptance Criteria |
+|----|-------------|---------------------|
+| **CMT-1** | As a user, I want to search for conventions by name so I can find events easily. | Search returns results within 1 second, partial matches work (like typing "Comic" shows "Comic Con"), and it shows "No results" if nothing matches. |
+| **CMT-2** | As a user, I want to see convention locations on a map so I know where they're held. | Map marker appears at the right spot, map centers on the convention when selected, and hovering over the marker shows the convention name. |
+| **CMT-3** | As a user, I want to know how far conventions are from my location. | Distance is shown in miles, calculation is accurate within about 5 miles, and it updates if I change my location. |
+| **CMT-4** | As a user, I want to see gas cost estimates for driving to conventions. | Cost is calculated using distance and average fuel prices, assumes a typical car gets 25–30 MPG, and shows the total in dollars. |
+| **CMT-5** | As a user, I want to compare flight and driving costs. | Shows estimated roundtrip flight price, compares it to driving cost, and labels which option is cheaper. |
+| **CMT-6** | As a user, I want to see nearby hotels so I can plan where to stay. | Displays 3–5 hotels near the convention, shows hotel names and nightly rates, and lists how far each one is from the venue. |
+| **CMT-7** | As a user, I want to see how many people attended last year. | Previous year's attendance number is visible for each convention, shows "N/A" if the data isn't available, and the number is clearly labeled. |
+| **CMT-8** | As a user, I want to filter conventions by state or distance. | Can filter by radius like 100, 250, or 500 miles, can filter by state using a dropdown, and results update right away. |
+| **CMT-9** | As a user, I want to click on conventions to see more details. | A detail panel opens with full information including costs, hotels, and attendance, and there's an X button to close it. Cannot forget links to the website either. |
+| **CMT-10** | As a user, I want the app to load quickly so I'm not waiting around. | Main page loads in under 3 seconds, search results show up within 1 second, and there's no lag when switching between views. |
+| **CMT-11** | As a user, I want the app to work well on my phone. | Layout adjusts properly for phone screens (320px and up), all buttons are easy to tap, and the map and search work on mobile browsers. |
+| **CMT-12** | As a user, I want to see updated convention info each year. | Convention data can be updated through the JSON file, new conventions show up after the data refreshes, and past events get archived or marked as inactive. |
+
+---
+
+## Trend Notes
+
+In the past, software projects followed the Waterfall methodology, where all the planning happened upfront and developers built everything in a strict sequence. The problem with that approach was it didn't handle changes well. If something didn't work or requirements shifted halfway through, you were basically stuck redoing large portions of the project.
+
+Now a days, Agile methods like Scrum are standard. Teams work in short sprints, get working features done early, and adjust based on feedback from users or anyone. For this project, I'm using an Agile approach with two three-week sprints. That way, if something like integrating a mapping API doesn't go as planned in Sprint 1, I can pivot in Sprint 2 instead of being locked into a bad design which would basically mean failure.
+
+A big current trend is using APIs instead of manually entering or hardcoding data. For the Convention Map Tracker, I'll pull in real-time data for things like gas prices, flight estimates, and hotel availability. This keeps the information accurate and updated without constantly having to do manual updates. Another current practice I'm following is a mobile design. Since most people would check convention locations and costs on their phones while traveling, I'm designing the layout with smaller screens in mind first, then scaling up to desktop. I am sure there is some easy software or specific code that would fix this issue easily.
+
+I do not like AI, but from what I can see and what I have been implementing since it is forced upon even in our IDEs now a days, trends include AI-assisted development tools like GitHub Copilot and automated frameworks that catch bugs before code even gets pushed. While I won't have time to implement full CI/CD in this 8-week project, I'm setting up my GitHub workflow with proper branching and pull requests to prepare for those kinds of practices in future work.
+
+By combining Agile principles, API integration, mobile designs, and proper leader shipping, this project does a good job on how it feel to show real development teams operate today and sets me up to adopt emerging tools as they become more accessible.
