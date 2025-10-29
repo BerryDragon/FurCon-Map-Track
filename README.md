@@ -61,3 +61,25 @@ A big current trend is using APIs instead of manually entering or hardcoding dat
 I do not like AI, but from what I can see and what I have been implementing since it is forced upon even in our IDEs now a days, trends include AI-assisted development tools like GitHub Copilot and automated frameworks that catch bugs before code even gets pushed. While I won't have time to implement full CI/CD in this 8-week project, I'm setting up my GitHub workflow with proper branching and pull requests to prepare for those kinds of practices in future work.
 
 By combining Agile principles, API integration, mobile designs, and proper leader shipping, this project does a good job on how it feel to show real development teams operate today and sets me up to adopt emerging tools as they become more accessible.
+
+
+
+# Furry Convention Map Tracker
+
+A web application that helps anyone locate furry-conventions that they potentially want to travel to, estimate travel costs, and plan trips. (Hoping if this all works, by the very end of this project, I can update the variety of conventions like, anime, technology, Theme Park, ETC.) (I did furry conventions considering it is a multi-million dollar industry that needs attention.)
+
+## Week 2 Deliverables
+
+- [(SRS)](docs/srs.md)
+- [UML Class Diagram](docs/class-diagram.png)
+- [Sequence Search Diagram](docs/sequence-search.png)
+- [Sequence Details Diagram](docs/sequence-details.png)
+- [(ERD)](docs/erd.png)
+- [Data Dictionary](docs/data-dictionary.md)
+- [Traceability Table](docs/traceability-table.md)
+
+## Technologies
+- Python 3.12+
+- FastAPI
+- SQLite or MySQL (Still deciding)
+- HTML/CSS/JavaScript 
