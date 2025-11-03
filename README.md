@@ -130,3 +130,22 @@ A web application that helps anyone locate furry-conventions that they potential
 5. User can still see attendance data and external links if available
 
 ---
+
+## Week 3: UML Updates
+
+Based on the ADR decision to use monolithic architecture (For obvious reasons) and from the prototype, the changes were made to the UML diagrams but very simple:
+
+**Changes Made:**
+- **UIController**: Added `logUserAction()` method to support REQ-12 (logging key actions like search, view, and estimate)
+- **DataRepository**: Added caching logic to improve response times for REQ-9 (Was a cool trick I learned in ASP.NET class)
+- **SearchService**: Added `handleNoResults()` method to support the alternative path where no conventions are found
+- **PopupInfo**: Added `disableHotelButton()` method to handle the case where hotel data is unavailable
+
+**Changes reasons:**
+The monolithic architecture means all components run in the same process, so logging and caching can be handled directly without network use. The prototype revealed edge cases("problem or situation that falls outside normal procedures and on the boundary of operating framework") (no results, missing hotel data) that needed explicit handling in the UML.
+
+**Requirements Supported:**
+- REQ-1, REQ-2, REQ-3 (search and map display)
+- REQ-9 (performance)
+- REQ-12 (logging)
+
