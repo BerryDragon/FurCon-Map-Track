@@ -82,4 +82,51 @@ A web application that helps anyone locate furry-conventions that they potential
 - Python 3.12+
 - FastAPI
 - SQLite or MySQL (Still deciding)
-- HTML/CSS/JavaScript 
+- HTML/CSS/JavaScript
+
+---
+
+## Week 3: Paper Prototype Walkthroughs
+
+### Task 1: Search for Conventions Near User Location
+
+**Related Requirements:** REQ-1, REQ-2, REQ-3
+
+**Happy Path:** ( I learned what happy path and Alternative path means)
+1. User opens the homepage and sees a flat USA map with a search bar above labeled "Enter an address or city"
+2. User types "Tampa, FL" into the search bar and clicks Search
+3. System geocodes the address and gets coordinates for Tampa
+4. Map centers on Florida and displays 100 nearest conventions as pawprint icons to indicate exactly where the convention is being held
+5. Left panel updates to show the 10 closest conventions with distance in miles as a list
+6. Right panel shows the top 100 most popular conventions regardless of location (Possibly We'll keep that list with the highlighted top 10 to also help)
+7. Lines appear connecting the user's location to each convention marker
+8. User hovers over a pawprint and sees a popup with convention name, up-coming date, distance in miles,
+
+**Alternative Path (No Results):**
+1. User types Australia" and clicks Search
+2. System geocodes the location successfully but finds no conventions within 1000 miles (Might happen)
+3. A message appears: "No conventions found nearby. Showing all conventions nationwide instead."
+4. Map zooms out to show all 100 conventions across the USA without distance lines
+
+---
+
+### Task 2: View Convention Details and Nearby Hotels
+
+**Related Requirements:** REQ-4, REQ-5, REQ-6
+
+**Happy Path:**
+1. User clicks on a pawprint marker labeled "Anthrocon 2025"
+2. A popup expands showing full details: name, venue, dates, last year's attendance (8,000 people), and estimated travel cost from user's location
+3. Popup includes a "View Nearby Hotels" button
+4. User clicks the button
+5. System loads 3-5 hotels near the convention venue with names, nightly rates, and distance from venue
+6. User can click external links in the popup to visit the convention website
+
+**Alternative Path (Missing Data):**
+1. User clicks on a convention in a small town
+2. Popup appears with basic info (name, date, venue) but shows "Hotel data unavailable for this location"
+3. Travel cost estimate still displays based on distance calculation
+4. "View Nearby Hotels" button is grayed out and disabled
+5. User can still see attendance data and external links if available
+
+---
