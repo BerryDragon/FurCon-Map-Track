@@ -133,7 +133,7 @@ A web application that helps anyone locate furry-conventions that they potential
 
 ## Week 3: UML Updates
 
-Based on the ADR decision to use monolithic architecture (For obvious reasons) and from the prototype, the changes were made to the UML diagrams but very simple:
+The ADR decision to use monolithic architecture (For obvious reasons) and from the prototype, the changes were made to the UML diagrams but very simple:
 
 **Changes Made:**
 - **UIController**: Added `logUserAction()` method to support REQ-12 (logging key actions like search, view, and estimate)
