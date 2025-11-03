@@ -86,9 +86,9 @@ A web application that helps anyone locate furry-conventions that they potential
 
 ---
 
-## Week 3: Paper Prototype Walkthroughs
+## Week 3: Prototype Week
 
-### Task 1: Search for Conventions Near User Location
+### 1st Task: Search for Conventions Near User Location
 
 **Related Requirements:** REQ-1, REQ-2, REQ-3
 
