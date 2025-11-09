@@ -150,7 +150,8 @@ The monolithic architecture means all components run in the same process, so log
 - REQ-12 (logging)
 
 ## Week 4: Heuristics
-
+- [Inclusivity Heuristic Review](doc/inclusivity-review.md)
+- Project Skeleton (Below)
 ### Prerequisites
 - Python 3.12 or higher
 - pip (Python package manager)
