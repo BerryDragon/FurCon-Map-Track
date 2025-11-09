@@ -149,3 +149,41 @@ The monolithic architecture means all components run in the same process, so log
 - REQ-9 (performance)
 - REQ-12 (logging)
 
+## Week 4: Heuristics
+
+### Prerequisites
+- Python 3.12 or higher
+- pip (Python package manager)
+
+### Installation and Running
+
+1. Clone the repository:
+```bash
+   git clone https://github.com/COP4504/course-project-BerryDragon.git
+   cd course-project-BerryDragon
+
+```
+
+2. Install dependencies:
+```bash
+   pip install -r requirements.txt
+```
+
+3. Run the application:
+```bash
+   uvicorn app.main:app --reload
+```
+
+4. Open your browser and visit:
+```
+   http://127.0.0.1:8000
+```
+   
+   You should see: `{"message":"Hello, WORLD!"}`
+
+5. Run tests:
+```bash
+   pytest
+```
+
+   You should see: `2 passed`
