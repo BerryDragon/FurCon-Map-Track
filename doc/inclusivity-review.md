@@ -8,9 +8,10 @@
 - Task B: View convention details and nearby hotels (REQ-4, REQ-5, REQ-6, REQ-12)
 
 **Photos:**
-- ![Task A - Search layout](prototypes/task-a-1.png)
-- ![Task A - Map and markers](prototypes/task-a-2.png)
-- ![Task B - Convention popup](prototypes/task-b-1.png)
+- ![Task A - Search layout](../prototypes/task-a-1.png)
+- ![Task A - Map and markers](../prototypes/task-a-2.png)
+- ![Task B - Convention popup](../prototypes/task-b-1.png)
+
 
 ---
 
