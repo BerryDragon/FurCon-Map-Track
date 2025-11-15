@@ -220,4 +220,4 @@ I ran microbenchmarks on all four structures for input sizes 1k, 10k, and 100k. 
 python -m bench.bench_ds > doc/bench_results.txt
 ```
 
-Check out the [Performance Analysis](doc/analysis.md) to see what the timing data actually means and how it compares to big-O theory.
+Check out the [Performance Analysis](doc/analysis.md) to see what the timing data actually means and how it compares to big-O theory. I know I put a link for it already, just putting it here to make sure you know thats where I put the assignment.
