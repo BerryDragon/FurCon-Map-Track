@@ -188,3 +188,36 @@ The monolithic architecture means all components run in the same process, so log
 ```
 
    You should see: `2 passed`
+
+## Week 5: Algorithm Analysis and  Basic Data Structures
+
+### Assignment this week
+* [Benchmark Results](doc/bench_results.txt)
+* [Performance Analysis](doc/analysis.md)
+
+### Implementation
+
+**Data Structures Package:**
+* [`ds/`](ds/) - Package with all four data structures
+   * [`ds/dynamic_array.py`](ds/dynamic_array.py): Custom dynamic array wrapping Python's list with append, pop, and indexing
+   * [`ds/stack.py`](ds/stack.py): Stack using push/pop on top of a list
+   * [`ds/queue.py`](ds/queue.py): Ring buffer queue that doubles in size when it fills up
+   * [`ds/hashset.py`](ds/hashset.py): Hash set for quick lookups and membership checks
+
+### Testing
+
+Run the unit tests in [`tests/test_ds.py`](tests/test_ds.py) to make sure everything works:
+
+```bash
+pytest tests/test_ds.py -v
+```
+
+### Benchmarking
+
+I ran microbenchmarks on all four structures for input sizes 1k, 10k, and 100k. This shows how well they actually perform compared to what the textbook says they should do.
+
+```bash
+python -m bench.bench_ds > doc/bench_results.txt
+```
+
+Check out the [Performance Analysis](doc/analysis.md) to see what the timing data actually means and how it compares to big-O theory.
