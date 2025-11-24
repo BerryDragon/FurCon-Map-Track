@@ -221,3 +221,29 @@ python -m bench.bench_ds > doc/bench_results.txt
 ```
 
 Check out the [Performance Analysis](doc/analysis.md) to see what the timing data actually means and how it compares to big-O theory.
+
+## Week 6: Search and Sorting Algorithms
+
+### The Deliveries
+- [Algorithm Folder](alg/)
+- [Unit Tests](tests/test_alg.py)
+- [Benchmarks](bench/bench_alg.py)
+- [Benchmark Results](doc/bench_alg_results.txt)
+- [Quality Assessment](doc/quality-assessment.md)
+
+### Algorithms Implemented
+- [`alg/binary_search.py`](alg/binary_search.py): This is my O(log n) search I read from PSADS Ch. 5
+- [`alg/mergesort.py`](alg/mergesort.py): O(n log n) stable sort
+- [`alg/quicksort.py`](alg/quicksort.py): O(n log n) average, not stable
+
+### Running Tests
+```bash
+pytest tests/test_alg.py -v
+```
+
+### Benchmarks
+```bash
+python -m bench.bench_alg > doc/bench_alg_results.txt
+```
+
+See [Quality Assessment](doc/quality-assessment.md) for code review and performance analysis.
