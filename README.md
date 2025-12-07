@@ -247,3 +247,104 @@ python -m bench.bench_alg > doc/bench_alg_results.txt
 ```
 
 See [Quality Assessment](doc/quality-assessment.md) for code review and performance analysis.
+
+## Week 7: Search and Distance Calculation API
+
+### Overview
+Here what I did was implement the backend search API with distance calculation functionality (had to give up the haversine to calculate, replace it with geopy geodesic, harversine was too difficult for this timeframe.(I just had no idea how to use it haha)) This connects the database layer with the search and distance features, integrating the sorting algorithms from Week 5.
+
+### Deliverables
+-  **Database Module** ([`app/database.py`](app/database.py)) - SQLite interface with CRUD operations
+-  **Convention Seed Data** ([`data/seed_conventions.sql`](data/seed_conventions.sql)) - 25 real furry conventions from WikiFur with 2024/2025 data
+-  **Search API** - `GET /api/conventions` endpoint with query, location, and radius filtering
+-  **Distance Calculation** - Using geopy's geodesic for accurate mile calculations
+-  **Action Logging** - REQ-12 implementation (logs to `logs/actions.log`)
+-  **Comprehensive Tests** ([`tests/test_api.py`](tests/test_api.py)) - 22 tests including edge cases
+-  **PDB Debugging** - Documented debugging session ([`docs/pdb-notes.md`](docs/pdb-notes.md))
+
+### Requirements Implemented (4 of 12)
+- **REQ-1**: Search by name, city, or state
+- **REQ-3**: Calculate distance from user location (using geopy geodesic)
+- **REQ-9**: API response 
+- **REQ-12**: Searching and view detail
+
+### Setup and Running
+
+**Initialize the database:**
+```bash
+python -m app.database
+```
+
+Output: `Database setup complete: 25 conventions loaded`
+
+**Start the API server:**
+```bash
+uvicorn app.main:app --reload
+```
+
+Visit:
+- http://127.0.0.1:8000 - Basic hello world to show I didn’t break anything
+- http://127.0.0.1:8000/docs - For documention
+- I did have AI help me to make the documentation look decent as well as some of the math calculations. I hope it was a proper use and not against your policy or an abuse of it.
+
+**Run the test suite:**
+```bash
+python -m pytest tests/test_api.py -v
+```
+
+Expected: `22 passed`
+
+### API Endpoints
+
+**Search Conventions:**
+```bash
+# Search by name
+curl "http://127.0.0.1:8000/api/conventions?q=Anthrocon"
+
+# Search with distance calculation
+curl "http://127.0.0.1:8000/api/conventions?lat=40.4406&lng=-79.9959&radius=100"
+
+# Get all conventions
+curl "http://127.0.0.1:8000/api/conventions"
+```
+
+**Get Convention Details:**
+```bash
+curl "http://127.0.0.1:8000/api/conventions/1"
+```
+
+### Database
+- **25 conventions** from WikiFur's 2024/2025 attendance data
+- **Top convention**: Anthrocon (Pittsburgh, PA) - 18,357 attendees
+- **Geographic coverage**: USA, Canada, Europe, Asia
+- **SQLite database**: `data/conventions.db` 
+
+### Integration with Previous Weeks
+- Using **mergesort** (Although you told me there were better ways) from Week 5 for sorting conventions by distance 
+
+### Performance
+- Average API response time: **~150ms** (under the 3-seconds)
+- Distance calculation: **< 1ms per convention**
+- Database queries: **< 50ms for 25 conventions**
+
+### Testing Strategy
+- **22 tests** covering:
+  - Basic endpoint functionality
+  - Search by name, city, state
+  - Distance calculation accuracy 
+  - Radius filtering
+  - Performance
+  - Edge cases 
+  - Logging functionality
+
+### PDB Debugging Session
+During testing, I discovered the distance test had an incorrect expected value (305 miles instead of 258 miles for Pittsburgh to Philadelphia). Used Python's pdb debugger to:
+1. Inspect calculated values and see what the issue was
+2. Verify the input coordinates
+3. Identify the bug in the test itself
+4. Fix and verify the errors
+
+Full session documented in [`doc/pdb-notes.md`](doc/pdb-notes.md).
+
+### What's Next (Week 8)
+- Frontend with interactive Leaflet map

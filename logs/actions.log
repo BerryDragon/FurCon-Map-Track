@@ -1,0 +1,62 @@
+2025-12-05T19:55:53.342750 | test | database test run
+2025-12-05T20:05:56.245552 | test | ran database tests
+2025-12-06T01:09:27.899386 | test | ran database tests
+2025-12-06T01:22:22.416959 | test | ran database tests
+2025-12-06T15:34:42.375166 | test | ran database tests
+2025-12-06T18:24:15.202380 | test | ran database tests
+2025-12-06T18:27:37.290546 | search | query=None, lat=None, lng=None, results=25
+2025-12-06T18:27:37.294549 | search | query=Anthrocon, lat=None, lng=None, results=1
+2025-12-06T18:27:37.297692 | search | query=Pittsburgh, lat=None, lng=None, results=1
+2025-12-06T18:27:37.301696 | search | query=CA, lat=None, lng=None, results=3
+2025-12-06T18:27:37.304698 | search | query=ZZZZNONEXISTENT999, lat=None, lng=None, results=0
+2025-12-06T18:27:37.421319 | search | query=None, lat=40.4406, lng=-79.9959, results=1
+2025-12-06T18:27:37.427142 | search | query=None, lat=27.9659, lng=-82.8001, results=6
+2025-12-06T18:27:37.434144 | search | query=None, lat=32.7767, lng=-96.797, results=2
+2025-12-06T18:27:37.440045 | search | query=None, lat=40.4406, lng=-79.9959, results=23
+2025-12-06T18:27:37.446728 | search | query=None, lat=39.8283, lng=-98.5795, results=23
+2025-12-06T18:27:37.450726 | view_detail | convention_id=1, name=Anthrocon
+2025-12-06T18:27:37.461252 | search | query=None, lat=0.0, lng=0.0, results=25
+2025-12-06T18:27:37.469259 | search | query=None, lat=71.2906, lng=-156.7886, results=25
+2025-12-06T18:27:37.476786 | search | query=None, lat=-33.8688, lng=151.2093, results=25
+2025-12-06T18:27:37.482653 | search | query=None, lat=40.4406, lng=-79.9959, results=0
+2025-12-06T18:27:37.486356 | search | query=test, lat=None, lng=None, results=0
+2025-12-06T18:27:37.489353 | search | query=Anthrocon, lat=None, lng=None, results=1
+2025-12-07T13:55:47.205972 | search | query=None, lat=None, lng=None, results=25
+2025-12-07T13:55:47.209975 | search | query=Anthrocon, lat=None, lng=None, results=1
+2025-12-07T13:55:47.213979 | search | query=Pittsburgh, lat=None, lng=None, results=1
+2025-12-07T13:55:47.217967 | search | query=CA, lat=None, lng=None, results=3
+2025-12-07T13:55:47.220970 | search | query=ZZZZNONEXISTENT999, lat=None, lng=None, results=0
+2025-12-07T13:55:47.349855 | search | query=None, lat=40.4406, lng=-79.9959, results=1
+2025-12-07T13:55:47.355530 | search | query=None, lat=27.9659, lng=-82.8001, results=6
+2025-12-07T13:55:47.362537 | search | query=None, lat=32.7767, lng=-96.797, results=2
+2025-12-07T13:55:47.368542 | search | query=None, lat=40.4406, lng=-79.9959, results=23
+2025-12-07T13:55:47.376179 | search | query=None, lat=39.8283, lng=-98.5795, results=23
+2025-12-07T13:55:47.379182 | view_detail | convention_id=1, name=Anthrocon
+2025-12-07T13:55:47.389238 | search | query=None, lat=0.0, lng=0.0, results=25
+2025-12-07T13:55:47.396086 | search | query=None, lat=71.2906, lng=-156.7886, results=25
+2025-12-07T13:55:47.403093 | search | query=None, lat=-33.8688, lng=151.2093, results=25
+2025-12-07T13:55:47.410417 | search | query=None, lat=40.4406, lng=-79.9959, results=0
+2025-12-07T13:55:47.413943 | search | query=test, lat=None, lng=None, results=0
+2025-12-07T13:55:47.416940 | search | query=Anthrocon, lat=None, lng=None, results=1
+2025-12-07T13:56:27.707728 | search | query=None, lat=None, lng=None, results=25
+2025-12-07T13:56:27.711731 | search | query=Anthrocon, lat=None, lng=None, results=1
+2025-12-07T13:56:27.714734 | search | query=Pittsburgh, lat=None, lng=None, results=1
+2025-12-07T13:56:27.718738 | search | query=CA, lat=None, lng=None, results=3
+2025-12-07T13:56:27.721741 | search | query=ZZZZNONEXISTENT999, lat=None, lng=None, results=0
+2025-12-07T13:56:27.729750 | search | query=None, lat=40.4406, lng=-79.9959, results=1
+2025-12-07T13:56:27.736756 | search | query=None, lat=27.9659, lng=-82.8001, results=6
+2025-12-07T13:56:27.742761 | search | query=None, lat=32.7767, lng=-96.797, results=2
+2025-12-07T13:56:27.750655 | search | query=None, lat=40.4406, lng=-79.9959, results=23
+2025-12-07T13:56:27.759550 | search | query=None, lat=39.8283, lng=-98.5795, results=23
+2025-12-07T13:56:27.764555 | view_detail | convention_id=1, name=Anthrocon
+2025-12-07T13:56:27.774563 | search | query=None, lat=0.0, lng=0.0, results=25
+2025-12-07T13:56:27.781569 | search | query=None, lat=71.2906, lng=-156.7886, results=25
+2025-12-07T13:56:27.790578 | search | query=None, lat=-33.8688, lng=151.2093, results=25
+2025-12-07T13:56:27.798602 | search | query=None, lat=40.4406, lng=-79.9959, results=0
+2025-12-07T13:56:27.802605 | search | query=test, lat=None, lng=None, results=0
+2025-12-07T13:56:27.805608 | search | query=Anthrocon, lat=None, lng=None, results=1
+2025-12-07T14:30:23.720259 | test | ran database tests
+2025-12-07T15:15:03.400686 | search | query=Anthrocon, lat=None, lng=None, results=1
+2025-12-07T15:15:16.149394 | search | query=None, lat=40.4406, lng=-79.9959, results=1
+2025-12-07T15:15:18.544548 | search | query=None, lat=None, lng=None, results=25
+2025-12-07T15:15:21.374002 | view_detail | convention_id=1, name=Anthrocon
