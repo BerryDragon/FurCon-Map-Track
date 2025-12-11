@@ -348,3 +348,106 @@ Full session documented in [`doc/pdb-notes.md`](doc/pdb-notes.md).
 
 ### What's Next (Week 8)
 - Frontend with interactive Leaflet map
+
+# Final Project Completed
+
+**Version**: 1.0  
+**Status**: ✅ Completed
+**Date**: December 11 2025
+
+### Requirements Completed
+
+- ✅ REQ-1: Search by name/city/state
+- ✅ REQ-2: Interactive map with markers
+- ✅ REQ-3: Distance calculation
+- ✅ REQ-4: Travel cost estimates
+- ⚠️ REQ-5: Hotels (skipped - optional)
+- ✅ REQ-6: Last year attendance display
+- ✅ REQ-7: CRUD operations
+- ⚠️ REQ-8: Favorites (skipped - optional)
+- ✅ REQ-9: Performance < 3s (avg 150ms)
+- ✅ REQ-10: Responsive UI
+- ⚠️ REQ-11: Security (basic - no auth needed)
+- ✅ REQ-12: Action logging
+
+### Features
+
+- **Interactive Map**: Leaflet.js map with 100 real conventions from WikiFur
+- **Distance Calculation**: Uses geopy library for accurate distance measurements
+- **Travel Cost Estimates**: Gas ($0.50/mile) + tiered flight estimates
+- **Navigation Integration**: Google Flights, Google Maps, and Waze links
+- **CRUD API**: Full create/read/update/delete functionality
+- **Performance**: API responses average 150ms
+
+### Documentation
+
+- ✅ User Guide: `doc/user-guide.md`
+- ✅ Test Summary: `doc/test-summary.md`
+- ✅ Run Instructions: `doc/run-instructions.md`
+- ✅ SRS with REQ mapping: `doc/srs.md`
+- ✅ Traceability Table: `doc/traceability-table.md`
+- ✅ Inclusivity Review: `doc/inclusivity-review.md`
+- ✅ ADR 0001: `doc/adr/0001-architecture.md`
+
+### Testing
+
+- 22 passing API tests (`pytest -v`)
+- Manual frontend testing
+- Performance benchmarks
+- See `doc/test-summary.md` for details
+
+### Presentation
+
+- https://www.youtube.com/watch?v=Yn8occtM9SE
+
+### Technology Stack
+
+**Backend:**
+- Python 3.12.0
+- FastAPI 0.124.0
+- SQLite database
+- geopy for distance calculations
+
+**Frontend:**
+- Vanilla JavaScript (really wanted to use React)
+- Leaflet.js 1.9.4
+- OpenStreetMap tiles
+
+**Algorithms:**
+- Mergesort (from Week 5) for distance sorting
+- Binary search for data retrieval
+
+### Running the Application
+```bash
+# Activate virtual environment
+venv312\Scripts\activate
+
+# Start server
+uvicorn app.main:app --reload
+
+# Visit
+http://127.0.0.1:8000
+```
+
+See `doc/run-instructions.md` for complete setup instructions.
+
+### Project Reflection
+
+This project integrated algorithms from Week 5 (mergesort), database design, API development, and interactive frontend development. Biggest challenges were implementing accurate distance calculations, creating an intuitive map interface, and integrating multiple third-party APIs (Google Flights, Nominatim geocoding). The monolithic architecture choice (ADR 0001) proved effective for a local-only application, simplifying development and testing.
+
+The travel cost estimation feature provides real value to users, and the integration with Google Flights, Maps, and Waze makes trip planning easy for users. With 100 real conventions from WikiFur, the application demonstrates scalability and real-world applicability.
+
+### Future Enhancements
+
+- Real-time flight/gas pricing via SerpAPI integration or a homemade web-scraper
+- Hotel recommendations near convention venues
+- User accounts with saved favorites
+- Mobile app version
+- Convention calendar with notifications
+- Review and rating system
+
+---
+
+**Repository**: https://github.com/COP4504/course-project-BerryDragon
+
+Thank you!

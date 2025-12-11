@@ -60,3 +60,235 @@
 2025-12-07T15:15:16.149394 | search | query=None, lat=40.4406, lng=-79.9959, results=1
 2025-12-07T15:15:18.544548 | search | query=None, lat=None, lng=None, results=25
 2025-12-07T15:15:21.374002 | view_detail | convention_id=1, name=Anthrocon
+2025-12-10T01:10:48.278252 | search | query=None, lat=None, lng=None, results=25
+2025-12-10T01:11:32.566894 | search | query=None, lat=42.4005404, lng=-82.2165168, results=23
+2025-12-10T01:11:48.581507 | search | query=None, lat=28.0180751, lng=-82.6980925, results=23
+2025-12-10T01:12:27.856027 | view_detail | convention_id=24, name=Kemocon
+2025-12-10T01:12:29.275249 | view_detail | convention_id=23, name=Confuror
+2025-12-10T01:12:56.394626 | view_detail | convention_id=1, name=Anthrocon
+2025-12-10T01:13:24.869056 | view_detail | convention_id=20, name=Furry Migration
+2025-12-10T01:13:34.323855 | view_detail | convention_id=18, name=Las Vegas Fur Con
+2025-12-10T01:14:27.328179 | view_detail | convention_id=18, name=Las Vegas Fur Con
+2025-12-10T01:19:42.257644 | view_detail | convention_id=2, name=Furry Weekend Atlanta
+2025-12-10T01:23:30.771932 | view_detail | convention_id=2, name=Furry Weekend Atlanta
+2025-12-10T01:23:35.524188 | view_detail | convention_id=13, name=Furrydelphia
+2025-12-10T01:23:44.353638 | view_detail | convention_id=21, name=Furry Siesta
+2025-12-10T01:23:48.604211 | view_detail | convention_id=5, name=Furry Fiesta
+2025-12-10T01:23:49.706283 | view_detail | convention_id=21, name=Furry Siesta
+2025-12-10T01:23:49.755163 | view_detail | convention_id=21, name=Furry Siesta
+2025-12-10T01:23:50.577969 | view_detail | convention_id=5, name=Furry Fiesta
+2025-12-10T01:23:54.011330 | view_detail | convention_id=21, name=Furry Siesta
+2025-12-10T01:23:54.170486 | view_detail | convention_id=21, name=Furry Siesta
+2025-12-10T01:23:54.783329 | view_detail | convention_id=5, name=Furry Fiesta
+2025-12-10T01:23:55.491898 | view_detail | convention_id=21, name=Furry Siesta
+2025-12-10T01:23:56.098449 | view_detail | convention_id=5, name=Furry Fiesta
+2025-12-10T01:23:56.878729 | view_detail | convention_id=21, name=Furry Siesta
+2025-12-10T01:24:05.172290 | view_detail | convention_id=5, name=Furry Fiesta
+2025-12-10T01:24:11.281240 | view_detail | convention_id=5, name=Furry Fiesta
+2025-12-10T01:24:11.952434 | view_detail | convention_id=21, name=Furry Siesta
+2025-12-10T01:24:13.409930 | view_detail | convention_id=21, name=Furry Siesta
+2025-12-10T01:24:13.847793 | view_detail | convention_id=5, name=Furry Fiesta
+2025-12-10T01:24:14.702247 | view_detail | convention_id=21, name=Furry Siesta
+2025-12-10T01:24:15.319953 | view_detail | convention_id=5, name=Furry Fiesta
+2025-12-10T01:24:15.853084 | view_detail | convention_id=21, name=Furry Siesta
+2025-12-10T01:24:15.975376 | view_detail | convention_id=21, name=Furry Siesta
+2025-12-10T01:24:31.675528 | view_detail | convention_id=5, name=Furry Fiesta
+2025-12-10T01:25:41.788482 | view_detail | convention_id=21, name=Furry Siesta
+2025-12-10T01:25:42.637384 | view_detail | convention_id=13, name=Furrydelphia
+2025-12-10T01:25:44.536092 | view_detail | convention_id=3, name=Midwest FurFest
+2025-12-10T01:39:01.345027 | view_detail | convention_id=14, name=Furnal Equinox
+2025-12-10T01:40:34.778453 | view_detail | convention_id=3, name=Midwest FurFest
+2025-12-10T01:40:39.019373 | view_detail | convention_id=11, name=DenFur
+2025-12-10T01:42:03.988978 | view_detail | convention_id=7, name=Eurofurence
+2025-12-10T01:43:20.020821 | view_detail | convention_id=5, name=Furry Fiesta
+2025-12-10T01:43:20.821307 | view_detail | convention_id=21, name=Furry Siesta
+2025-12-10T01:43:21.519331 | view_detail | convention_id=13, name=Furrydelphia
+2025-12-10T01:43:22.372322 | view_detail | convention_id=1, name=Anthrocon
+2025-12-10T01:43:23.039213 | view_detail | convention_id=19, name=Furpocalypse
+2025-12-10T01:43:23.912520 | view_detail | convention_id=14, name=Furnal Equinox
+2025-12-10T01:43:24.476690 | view_detail | convention_id=8, name=Anthro New England
+2025-12-10T01:43:25.696852 | view_detail | convention_id=11, name=DenFur
+2025-12-10T01:43:26.204311 | view_detail | convention_id=9, name=Another Furry Con
+2025-12-10T01:43:26.715711 | view_detail | convention_id=7, name=Eurofurence
+2025-12-10T01:43:27.723918 | view_detail | convention_id=16, name=Infurnity
+2025-12-10T01:43:29.506451 | view_detail | convention_id=15, name=Anthro Northwest
+2025-12-10T01:43:30.006450 | view_detail | convention_id=16, name=Infurnity
+2025-12-10T01:43:30.246486 | view_detail | convention_id=16, name=Infurnity
+2025-12-10T01:43:30.927415 | view_detail | convention_id=17, name=ConFuzzled
+2025-12-10T01:43:32.158520 | view_detail | convention_id=25, name=Anthro Weekend Utah
+2025-12-10T01:44:57.180544 | view_detail | convention_id=25, name=Anthro Weekend Utah
+2025-12-10T02:36:04.087210 | view_detail | convention_id=25, name=Anthro Weekend Utah
+2025-12-10T02:36:05.737105 | search | query=None, lat=None, lng=None, results=25
+2025-12-10T02:36:24.532891 | search | query=None, lat=28.0180751, lng=-82.6980925, results=23
+2025-12-10T02:36:33.557199 | view_detail | convention_id=2, name=Furry Weekend Atlanta
+2025-12-10T02:36:35.146003 | view_detail | convention_id=4, name=Megaplex
+2025-12-10T02:36:35.870038 | view_detail | convention_id=2, name=Furry Weekend Atlanta
+2025-12-10T02:36:36.424383 | view_detail | convention_id=5, name=Furry Fiesta
+2025-12-10T02:36:39.670843 | view_detail | convention_id=13, name=Furrydelphia
+2025-12-10T02:38:34.179237 | search | query=None, lat=None, lng=None, results=25
+2025-12-10T02:38:42.482783 | search | query=None, lat=28.0180751, lng=-82.6980925, results=23
+2025-12-10T02:38:44.841615 | view_detail | convention_id=2, name=Furry Weekend Atlanta
+2025-12-10T02:39:15.873539 | view_detail | convention_id=11, name=DenFur
+2025-12-10T02:39:29.567312 | view_detail | convention_id=5, name=Furry Fiesta
+2025-12-10T02:39:30.871996 | view_detail | convention_id=2, name=Furry Weekend Atlanta
+2025-12-10T02:39:31.704540 | view_detail | convention_id=1, name=Anthrocon
+2025-12-10T02:42:21.242964 | search | query=None, lat=None, lng=None, results=25
+2025-12-10T02:42:30.086998 | search | query=None, lat=28.0180751, lng=-82.6980925, results=23
+2025-12-10T02:43:13.766893 | search | query=None, lat=28.0180751, lng=-82.6980925, results=23
+2025-12-10T02:43:16.177197 | search | query=None, lat=None, lng=None, results=25
+2025-12-10T02:43:18.034509 | search | query=None, lat=28.0180751, lng=-82.6980925, results=23
+2025-12-10T02:43:52.361032 | search | query=None, lat=None, lng=None, results=25
+2025-12-10T02:44:02.889462 | view_detail | convention_id=24, name=Kemocon
+2025-12-10T02:44:03.849217 | view_detail | convention_id=24, name=Kemocon
+2025-12-10T02:44:04.318741 | view_detail | convention_id=24, name=Kemocon
+2025-12-10T02:44:04.407541 | view_detail | convention_id=24, name=Kemocon
+2025-12-10T02:44:04.816706 | view_detail | convention_id=24, name=Kemocon
+2025-12-10T02:44:05.047128 | view_detail | convention_id=24, name=Kemocon
+2025-12-10T02:44:05.229581 | view_detail | convention_id=24, name=Kemocon
+2025-12-10T02:44:05.891885 | view_detail | convention_id=18, name=Las Vegas Fur Con
+2025-12-10T02:44:07.219832 | view_detail | convention_id=12, name=Biggest Little Fur Con
+2025-12-10T02:44:08.104143 | view_detail | convention_id=1, name=Anthrocon
+2025-12-10T02:44:08.524730 | view_detail | convention_id=3, name=Midwest FurFest
+2025-12-10T02:44:09.398961 | view_detail | convention_id=10, name=NordicFuzzCon
+2025-12-10T02:44:09.930749 | view_detail | convention_id=4, name=Megaplex
+2025-12-10T02:45:36.972198 | view_detail | convention_id=4, name=Megaplex
+2025-12-10T02:45:37.283300 | view_detail | convention_id=6, name=Further Confusion
+2025-12-10T02:45:40.449843 | search | query=None, lat=28.0180751, lng=-82.6980925, results=23
+2025-12-10T02:45:41.012710 | view_detail | convention_id=3, name=Midwest FurFest
+2025-12-10T02:45:41.745517 | view_detail | convention_id=4, name=Megaplex
+2025-12-10T02:45:42.335933 | view_detail | convention_id=8, name=Anthro New England
+2025-12-10T02:45:42.993694 | view_detail | convention_id=10, name=NordicFuzzCon
+2025-12-10T02:45:44.177720 | view_detail | convention_id=11, name=DenFur
+2025-12-10T02:45:46.598687 | view_detail | convention_id=4, name=Megaplex
+2025-12-10T02:45:47.936853 | view_detail | convention_id=22, name=Furlandia
+2025-12-10T02:45:48.490679 | view_detail | convention_id=23, name=Confuror
+2025-12-10T02:45:49.048815 | view_detail | convention_id=24, name=Kemocon
+2025-12-10T02:45:49.649749 | view_detail | convention_id=25, name=Anthro Weekend Utah
+2025-12-10T02:45:53.384183 | view_detail | convention_id=5, name=Furry Fiesta
+2025-12-10T02:45:53.920532 | view_detail | convention_id=1, name=Anthrocon
+2025-12-10T02:45:54.434921 | view_detail | convention_id=2, name=Furry Weekend Atlanta
+2025-12-10T02:45:55.105622 | view_detail | convention_id=4, name=Megaplex
+2025-12-10T02:45:56.005944 | view_detail | convention_id=3, name=Midwest FurFest
+2025-12-10T02:47:21.708158 | view_detail | convention_id=16, name=Infurnity
+2025-12-10T02:47:23.352517 | view_detail | convention_id=16, name=Infurnity
+2025-12-10T02:47:23.515664 | view_detail | convention_id=16, name=Infurnity
+2025-12-10T02:47:24.019658 | view_detail | convention_id=17, name=ConFuzzled
+2025-12-10T02:47:24.645831 | view_detail | convention_id=15, name=Anthro Northwest
+2025-12-10T02:47:25.189658 | view_detail | convention_id=16, name=Infurnity
+2025-12-10T02:47:26.307602 | view_detail | convention_id=16, name=Infurnity
+2025-12-10T02:47:26.892618 | view_detail | convention_id=18, name=Las Vegas Fur Con
+2025-12-10T02:47:27.597845 | view_detail | convention_id=19, name=Furpocalypse
+2025-12-10T02:47:28.630680 | view_detail | convention_id=20, name=Furry Migration
+2025-12-10T02:47:28.702197 | view_detail | convention_id=20, name=Furry Migration
+2025-12-10T02:47:29.770662 | view_detail | convention_id=21, name=Furry Siesta
+2025-12-10T02:47:29.828055 | view_detail | convention_id=21, name=Furry Siesta
+2025-12-10T02:47:30.372683 | view_detail | convention_id=22, name=Furlandia
+2025-12-10T02:47:30.470397 | view_detail | convention_id=22, name=Furlandia
+2025-12-10T02:47:31.017052 | view_detail | convention_id=23, name=Confuror
+2025-12-10T02:47:31.113030 | view_detail | convention_id=23, name=Confuror
+2025-12-10T02:47:32.128696 | view_detail | convention_id=23, name=Confuror
+2025-12-10T02:47:32.177394 | view_detail | convention_id=23, name=Confuror
+2025-12-10T02:47:33.175781 | view_detail | convention_id=24, name=Kemocon
+2025-12-10T02:47:33.918410 | view_detail | convention_id=24, name=Kemocon
+2025-12-10T02:47:34.148525 | view_detail | convention_id=24, name=Kemocon
+2025-12-10T02:47:34.362643 | view_detail | convention_id=24, name=Kemocon
+2025-12-10T02:47:35.979685 | view_detail | convention_id=25, name=Anthro Weekend Utah
+2025-12-10T02:47:40.697724 | view_detail | convention_id=1, name=Anthrocon
+2025-12-10T02:47:41.248699 | view_detail | convention_id=2, name=Furry Weekend Atlanta
+2025-12-10T02:47:41.778602 | view_detail | convention_id=3, name=Midwest FurFest
+2025-12-10T02:47:41.839621 | view_detail | convention_id=3, name=Midwest FurFest
+2025-12-10T02:47:50.289009 | view_detail | convention_id=4, name=Megaplex
+2025-12-10T02:47:50.426560 | view_detail | convention_id=4, name=Megaplex
+2025-12-10T02:49:28.677152 | view_detail | convention_id=5, name=Furry Fiesta
+2025-12-10T02:49:29.632615 | view_detail | convention_id=8, name=Anthro New England
+2025-12-10T02:49:30.924664 | view_detail | convention_id=11, name=DenFur
+2025-12-10T02:49:35.022334 | view_detail | convention_id=3, name=Midwest FurFest
+2025-12-10T02:49:38.669937 | view_detail | convention_id=13, name=Furrydelphia
+2025-12-10T02:52:55.260530 | search | query=None, lat=None, lng=None, results=25
+2025-12-10T02:52:58.978496 | view_detail | convention_id=13, name=Furrydelphia
+2025-12-10T02:53:01.548756 | view_detail | convention_id=1, name=Anthrocon
+2025-12-10T02:53:03.962694 | view_detail | convention_id=4, name=Megaplex
+2025-12-10T02:53:12.684993 | view_detail | convention_id=3, name=Midwest FurFest
+2025-12-10T02:53:13.302343 | view_detail | convention_id=5, name=Furry Fiesta
+2025-12-10T02:53:13.820583 | view_detail | convention_id=10, name=NordicFuzzCon
+2025-12-10T02:53:18.228997 | view_detail | convention_id=24, name=Kemocon
+2025-12-10T02:53:20.660844 | view_detail | convention_id=16, name=Infurnity
+2025-12-10T02:53:23.396325 | view_detail | convention_id=4, name=Megaplex
+2025-12-10T02:54:03.626410 | view_detail | convention_id=4, name=Megaplex
+2025-12-10T02:54:24.867109 | search | query=None, lat=42.4005404, lng=-82.2165168, results=23
+2025-12-10T02:55:26.976096 | view_detail | convention_id=1, name=Anthrocon
+2025-12-10T02:55:33.554905 | view_detail | convention_id=13, name=Furrydelphia
+2025-12-10T02:55:40.779021 | view_detail | convention_id=8, name=Anthro New England
+2025-12-10T02:57:19.772328 | search | query=None, lat=None, lng=None, results=25
+2025-12-10T02:57:22.400294 | view_detail | convention_id=1, name=Anthrocon
+2025-12-10T02:57:28.035924 | view_detail | convention_id=3, name=Midwest FurFest
+2025-12-10T02:57:35.185287 | search | query=None, lat=42.4005404, lng=-82.2165168, results=23
+2025-12-10T02:57:36.647341 | view_detail | convention_id=14, name=Furnal Equinox
+2025-12-10T02:58:19.699914 | view_detail | convention_id=3, name=Midwest FurFest
+2025-12-10T02:59:19.292972 | view_detail | convention_id=2, name=Furry Weekend Atlanta
+2025-12-10T02:59:53.424134 | view_detail | convention_id=4, name=Megaplex
+2025-12-10T02:59:56.790785 | view_detail | convention_id=13, name=Furrydelphia
+2025-12-10T03:02:05.153925 | view_detail | convention_id=1, name=Anthrocon
+2025-12-10T11:28:26.562014 | search | query=None, lat=None, lng=None, results=25
+2025-12-10T11:28:31.383577 | view_detail | convention_id=1, name=Anthrocon
+2025-12-10T11:28:35.264571 | view_detail | convention_id=14, name=Furnal Equinox
+2025-12-10T11:28:39.243204 | view_detail | convention_id=4, name=Megaplex
+2025-12-10T11:29:01.537799 | view_detail | convention_id=14, name=Furnal Equinox
+2025-12-10T11:29:09.577993 | search | query=None, lat=42.4005404, lng=-82.2165168, results=23
+2025-12-10T11:29:11.954528 | view_detail | convention_id=14, name=Furnal Equinox
+2025-12-10T11:29:14.851893 | view_detail | convention_id=1, name=Anthrocon
+2025-12-10T11:29:18.002062 | view_detail | convention_id=13, name=Furrydelphia
+2025-12-10T11:29:31.515905 | view_detail | convention_id=3, name=Midwest FurFest
+2025-12-10T11:47:52.701812 | search | query=None, lat=None, lng=None, results=25
+2025-12-10T11:48:07.300304 | search | query=None, lat=42.4005404, lng=-82.2165168, results=23
+2025-12-10T11:48:25.476041 | search | query=None, lat=28.0180751, lng=-82.6980925, results=23
+2025-12-10T14:00:48.398233 | search | query=None, lat=None, lng=None, results=25
+2025-12-10T14:00:57.594047 | search | query=None, lat=42.4005404, lng=-82.2165168, results=23
+2025-12-10T14:01:47.411914 | search | query=None, lat=None, lng=None, results=25
+2025-12-10T14:01:57.238546 | search | query=None, lat=42.4005404, lng=-82.2165168, results=23
+2025-12-10T14:09:26.215615 | search | query=None, lat=None, lng=None, results=25
+2025-12-10T14:09:30.041016 | search | query=None, lat=42.4005404, lng=-82.2165168, results=23
+2025-12-10T14:44:42.962096 | search | query=None, lat=None, lng=None, results=25
+2025-12-10T14:44:46.814964 | search | query=None, lat=42.4005404, lng=-82.2165168, results=23
+2025-12-10T14:45:23.031015 | search | query=None, lat=28.0180751, lng=-82.6980925, results=23
+2025-12-10T15:08:25.311746 | search | query=None, lat=None, lng=None, results=25
+2025-12-10T15:08:27.631043 | search | query=None, lat=None, lng=None, results=25
+2025-12-10T15:08:38.213066 | search | query=None, lat=28.0180751, lng=-82.6980925, results=23
+2025-12-10T15:10:10.592799 | search | query=None, lat=None, lng=None, results=25
+2025-12-10T15:10:16.847835 | search | query=None, lat=42.4005404, lng=-82.2165168, results=23
+2025-12-10T15:10:47.723206 | search | query=None, lat=None, lng=None, results=25
+2025-12-10T15:10:52.680608 | search | query=None, lat=42.4005404, lng=-82.2165168, results=23
+2025-12-10T15:37:02.824337 | search | query=None, lat=None, lng=None, results=25
+2025-12-10T15:37:12.047538 | search | query=None, lat=42.4005404, lng=-82.2165168, results=23
+2025-12-10T15:38:52.695054 | search | query=None, lat=32.7762719, lng=-96.7968559, results=21
+2025-12-10T15:40:23.016061 | search | query=None, lat=None, lng=None, results=25
+2025-12-10T15:53:27.637363 | search | query=None, lat=None, lng=None, results=25
+2025-12-10T15:53:33.596373 | search | query=None, lat=27.9449854, lng=-82.4583107, results=23
+2025-12-10T16:04:28.414628 | search | query=None, lat=None, lng=None, results=25
+2025-12-10T16:04:38.140167 | search | query=None, lat=42.4005404, lng=-82.2165168, results=23
+2025-12-10T16:05:00.654701 | search | query=None, lat=28.0180751, lng=-82.6980925, results=23
+2025-12-10T16:05:28.522288 | search | query=None, lat=32.7478502, lng=-97.0928337, results=21
+2025-12-10T16:20:09.892395 | search | query=None, lat=None, lng=None, results=25
+2025-12-10T16:20:22.357974 | search | query=None, lat=42.4005404, lng=-82.2165168, results=23
+2025-12-10T16:57:06.131566 | search | query=None, lat=28.0180751, lng=-82.6980925, results=23
+2025-12-10T17:56:48.097309 | search | query=None, lat=None, lng=None, results=25
+2025-12-10T17:56:57.850603 | search | query=None, lat=42.4005404, lng=-82.2165168, results=23
+2025-12-10T20:47:13.800382 | create | Added convention: TEST
+2025-12-10T20:57:14.523140 | delete | Deleted convention_id=26
+2025-12-10T23:45:32.011238 | search | query=None, lat=None, lng=None, results=25
+2025-12-10T23:45:44.137780 | search | query=None, lat=28.0180751, lng=-82.6980925, results=23
+2025-12-10T23:46:43.536445 | search | query=None, lat=40.7127281, lng=-74.0060152, results=23
+2025-12-11T01:59:18.292278 | search | query=None, lat=42.4005404, lng=-82.2165168, results=23
+2025-12-11T01:59:38.201497 | search | query=None, lat=None, lng=None, results=25
+2025-12-11T01:59:46.408137 | search | query=None, lat=42.4005404, lng=-82.2165168, results=23
+2025-12-11T02:39:18.879409 | test | ran database tests
+2025-12-11T02:39:52.564083 | search | query=None, lat=None, lng=None, results=100
+2025-12-11T02:40:27.406966 | search | query=None, lat=42.4005404, lng=-82.2165168, results=77
+2025-12-11T02:47:45.706201 | search | query=None, lat=None, lng=None, results=100
+2025-12-11T02:47:50.995299 | search | query=None, lat=None, lng=None, results=100
+2025-12-11T02:50:49.014758 | search | query=None, lat=None, lng=None, results=100
+2025-12-11T03:02:50.584429 | search | query=None, lat=27.9658533, lng=-82.8001026, results=73
+2025-12-11T03:08:11.833892 | search | query=None, lat=None, lng=None, results=100
+2025-12-11T03:11:03.909991 | search | query=None, lat=27.9658533, lng=-82.8001026, results=73
+2025-12-11T03:20:47.183498 | search | query=None, lat=None, lng=None, results=100
+2025-12-11T03:22:47.360372 | search | query=None, lat=27.9658533, lng=-82.8001026, results=73

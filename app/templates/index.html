@@ -1,0 +1,724 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Con-Map-Track - Find Your Next Furcon</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css" />
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        
+        body { 
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            overflow: hidden;
+            background: #f1f1f1;
+        }
+        
+        #search-bar {
+            position: fixed;
+            top: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            z-index: 1000;
+            background: white;
+            padding: 15px 25px;
+            border-radius: 12px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.15);
+            display: flex;
+            gap: 12px;
+            align-items: center;
+        }
+        
+        #search-bar input {
+            width: 400px;
+            padding: 12px 16px;
+            font-size: 16px;
+            border: 2px solid #e0e0e0;
+            border-radius: 8px;
+            transition: border-color 0.3s;
+        }
+        
+        #search-bar input:focus {
+            outline: none;
+            border-color: #4CAF50;
+        }
+        
+        #search-bar button {
+            padding: 12px 28px;
+            background: #4CAF50;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 16px;
+            font-weight: 600;
+            min-width: 44px;
+            min-height: 44px;
+            transition: background 0.3s;
+        }
+        
+        #search-bar button:hover {
+            background: #45a049;
+        }
+        
+        #map { 
+            position: absolute;
+            top: 0;
+            left: 320px;
+            right: 320px;
+            bottom: 0;
+            z-index: 1;
+        }
+        
+        .sidebar {
+            position: fixed;
+            top: 0;
+            bottom: 0;
+            width: 320px;
+            background: white;
+            overflow-y: auto;
+            padding: 90px 16px 16px;
+            z-index: 2;
+            box-shadow: 0 0 20px rgba(0,0,0,0.1);
+        }
+        
+        #left-sidebar { left: 0; }
+        #right-sidebar { right: 0; }
+        
+        .sidebar h2 {
+            font-size: 18px;
+            font-weight: 700;
+            margin-bottom: 16px;
+            color: #2c3e50;
+            padding-bottom: 8px;
+            border-bottom: 3px solid #4CAF50;
+        }
+        
+        .con-item {
+            background: #f8f9fa;
+            padding: 14px;
+            margin-bottom: 12px;
+            border-radius: 10px;
+            cursor: pointer;
+            border: 2px solid transparent;
+            transition: all 0.2s ease;
+        }
+        
+        .con-item:hover, .con-item:focus {
+            border-color: #4CAF50;
+            background: white;
+            box-shadow: 0 4px 12px rgba(76, 175, 80, 0.2);
+            transform: translateY(-2px);
+            outline: none;
+        }
+        
+        .con-item.highlighted {
+            border-color: #4CAF50;
+            background: #f1f8f4;
+        }
+        
+        .con-item h3 {
+            font-size: 15px;
+            font-weight: 600;
+            margin-bottom: 6px;
+            color: #2c3e50;
+        }
+        
+        .con-item .info {
+            color: #666;
+            font-size: 13px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .con-item .distance {
+            font-weight: 600;
+            color: #4CAF50;
+        }
+        
+        .con-item .attendance {
+            color: #7b68ee;
+            font-weight: 600;
+        }
+        
+        .loading {
+            text-align: center;
+            padding: 20px;
+            color: #666;
+        }
+        
+        .leaflet-popup-content {
+            margin: 16px;
+            min-width: 280px;
+        }
+        
+        .popup-title {
+            font-size: 20px;
+            font-weight: 700;
+            color: #2c3e50;
+            margin-bottom: 12px;
+        }
+        
+        .popup-info {
+            margin: 8px 0;
+            font-size: 14px;
+            color: #555;
+            line-height: 1.6;
+        }
+        
+        .popup-info strong {
+            color: #2c3e50;
+        }
+        
+        .popup-section {
+            margin-top: 16px;
+            padding-top: 12px;
+            border-top: 1px solid #e0e0e0;
+        }
+        
+        .popup-button {
+            display: inline-block;
+            margin-top: 10px;
+            margin-right: 8px;
+            padding: 8px 16px;
+            background: #4CAF50;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            text-decoration: none;
+            font-size: 13px;
+            transition: background 0.3s;
+        }
+        
+        .popup-button:hover {
+            background: #45a049;
+        }
+        
+        .paw-marker {
+            background: none !important;
+            border: none !important;
+        }
+        
+        .paw-marker svg {
+            filter: drop-shadow(0 2px 4px rgba(0,0,0,0.3));
+        }
+        
+        .animated-line {
+            animation: dash 1.5s linear infinite;
+        }
+        
+        @keyframes dash {
+            to {
+                stroke-dashoffset: -20;
+            }
+        }
+        
+        @media (prefers-reduced-motion: reduce) {
+            * { transition: none !important; }
+        }
+        
+        @media (max-width: 1024px) {
+            #map { left: 0; right: 0; bottom: 50%; }
+            .sidebar { top: auto; bottom: 0; height: 50%; width: 50%; padding-top: 16px; }
+            #left-sidebar { left: 0; }
+            #right-sidebar { left: 50%; }
+            #search-bar { width: 90%; left: 5%; transform: none; }
+            #search-bar input { width: 100%; }
+        }
+    </style>
+</head>
+<body>
+    <div id="search-bar">
+        <input 
+            type="text" 
+            id="location-input" 
+            placeholder="Enter your address or city to find nearby conventions" 
+            aria-label="Search location"
+            autocomplete="off">
+        <button onclick="searchConventions()" aria-label="Search conventions">
+            Search
+        </button>
+    </div>
+    
+    <div id="left-sidebar" class="sidebar">
+        <h2>🐾 Nearest Conventions 🐾</h2>
+        <div id="nearest-list">
+            <div class="loading">Enter your location to find nearby conventions</div>
+        </div>
+    </div>
+    
+    <div id="map"></div>
+    
+    <div id="right-sidebar" class="sidebar">
+        <h2> Most Popular Conventions</h2>
+        <div id="popular-list">
+            <div class="loading">Loading conventions...</div>
+        </div>
+    </div>
+    
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
+    <script>
+        let map, userMarker, lineLayer, markerLayer;
+        let userLat, userLng;
+        let allConventions = [];
+        let conventionMarkers = {};
+        let staticLines = {};
+        let clickedMarkerId = null;
+        let hoverLine = null;
+        
+        function initMap() {
+            map = L.map('map').setView([39.8283, -98.5795], 4);
+            
+            L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+                attribution: '© OpenStreetMap contributors',
+                maxZoom: 18
+            }).addTo(map);
+            
+            lineLayer = L.layerGroup().addTo(map);
+            markerLayer = L.layerGroup().addTo(map);
+        }
+        
+        const pawIcon = L.divIcon({
+            html: '<div style="font-size: 30px; filter: hue-rotate(20deg) saturate(2);">🐾</div>',
+            className: 'paw-marker',
+            iconSize: [30, 30],
+            iconAnchor: [15, 15],
+            popupAnchor: [0, -15]
+        });
+        
+        const userIcon = L.icon({
+            iconUrl: 'https://raw.githubusercontent.com/pointhi/leaflet-color-markers/master/img/marker-icon-2x-red.png',
+            shadowUrl: 'https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/images/marker-shadow.png',
+            iconSize: [25, 41],
+            iconAnchor: [12, 41],
+            popupAnchor: [1, -34],
+            shadowSize: [41, 41]
+        });
+        
+        async function loadPopularConventions() {
+            try {
+                const response = await fetch('/api/conventions?limit=100');
+                const data = await response.json();
+                
+                allConventions = data.conventions;
+                displayPopularList(data.conventions);
+                
+                data.conventions.forEach(con => {
+                    if (con.latitude === 0 && con.longitude === 0) return;
+                    
+                    const marker = L.marker([con.latitude, con.longitude], { 
+                        icon: pawIcon,
+                        alt: con.name,
+                        title: con.name
+                    })
+                    .bindPopup(createPopupContent(con), { maxWidth: 320 })
+                    .addTo(markerLayer);
+                    
+                    marker.on('mouseover', function() {
+                        this.openPopup();
+                        drawAnimatedLine(con.latitude, con.longitude, con.convention_id);
+                    });
+
+                    let closeTimeout;
+
+                    marker.on('mouseout', function() {
+                        if (clickedMarkerId !== con.convention_id) {
+                            closeTimeout = setTimeout(() => {
+                                this.closePopup();
+                                if (hoverLine) {
+                                    map.removeLayer(hoverLine);
+                                    hoverLine = null;
+                                }
+                                if (staticLines[con.convention_id]) {
+                                    staticLines[con.convention_id].addTo(lineLayer);
+                                }
+                            }, 300);
+                        }
+                    });
+
+                    marker.on('popupopen', function() {
+                        const popup = this.getPopup().getElement();
+                        
+                        popup.addEventListener('mouseenter', () => {
+                            clearTimeout(closeTimeout);
+                        });
+                        
+                        popup.addEventListener('mouseleave', () => {
+                            this.closePopup();
+                            if (hoverLine) {
+                                map.removeLayer(hoverLine);
+                                hoverLine = null;
+                            }
+                            if (staticLines[con.convention_id]) {
+                                staticLines[con.convention_id].addTo(lineLayer);
+                            }
+                        });
+                    });
+
+                    marker.on('click', () => {
+                        clickedMarkerId = con.convention_id;
+                        map.setView([con.latitude, con.longitude], Math.max(map.getZoom(), 10));
+                        marker.openPopup();
+                        drawAnimatedLine(con.latitude, con.longitude, con.convention_id);
+                    });
+                    
+                    conventionMarkers[con.convention_id] = marker;
+                });
+                
+            } catch (error) {
+                document.getElementById('popular-list').innerHTML = 
+                    '<div class="loading">Failed to load conventions</div>';
+            }
+        }
+        
+        function displayPopularList(conventions) {
+            const sorted = [...conventions].sort((a, b) => 
+                (a.popularity_rank || 999) - (b.popularity_rank || 999)
+            );
+            
+            const html = sorted.slice(0, 100).map((con, idx) => `
+                <div class="con-item" 
+                     tabindex="0" 
+                     data-con-id="${con.convention_id}"
+                     onmouseenter="highlightConvention(${con.convention_id})"
+                     onmouseleave="unhighlightConvention(${con.convention_id})"
+                     onclick="focusOnConvention(${con.convention_id})"
+                     onkeypress="if(event.key==='Enter') focusOnConvention(${con.convention_id})">
+                    <h3>${idx + 1}. ${con.name}</h3>
+                    <div class="info">
+                        <span>${con.city}, ${con.state}</span>
+                        <span class="attendance">${(con.last_year_attendance || 0).toLocaleString()} attendees</span>
+                    </div>
+                </div>
+            `).join('');
+            
+            document.getElementById('popular-list').innerHTML = html;
+        }
+        
+        function focusOnConvention(conId) {
+            const marker = conventionMarkers[conId];
+            if (marker) {
+                const pos = marker.getLatLng();
+                map.setView(pos, 10);
+                showConventionDetail(conId);
+            }
+        }
+        
+        async function searchConventions() {
+            const location = document.getElementById('location-input').value.trim();
+            
+            if (!location) {
+                alert('Please enter a location');
+                return;
+            }
+            
+            document.getElementById('nearest-list').innerHTML = 
+                '<div class="loading">Searching...</div>';
+            
+            try {
+                const geoUrl = `https://nominatim.openstreetmap.org/search?format=json&q=${encodeURIComponent(location)}&limit=1`;
+                const geoResponse = await fetch(geoUrl);
+                const geoData = await geoResponse.json();
+                
+                if (geoData.length === 0) {
+                    alert('Location not found. Please try a different address.');
+                    document.getElementById('nearest-list').innerHTML = 
+                        '<div class="loading">Location not found</div>';
+                    return;
+                }
+                
+                userLat = parseFloat(geoData[0].lat);
+                userLng = parseFloat(geoData[0].lon);
+                
+                const response = await fetch(
+                    `/api/conventions?lat=${userLat}&lng=${userLng}&radius=5000&limit=100`
+                );
+                const data = await response.json();
+                
+                displaySearchResults(data.conventions);
+                
+            } catch (error) {
+                alert('Search failed. Please try again.');
+                document.getElementById('nearest-list').innerHTML = 
+                    '<div class="loading">Search failed</div>';
+            }
+        }
+        
+        function displaySearchResults(conventions) {
+            lineLayer.clearLayers();
+            markerLayer.clearLayers();
+            conventionMarkers = {};
+            
+            if (userMarker) map.removeLayer(userMarker);
+            
+            userMarker = L.marker([userLat, userLng], { 
+                icon: userIcon,
+                title: 'Your location'
+            })
+            .bindPopup('<strong>You are probably here!!</strong>')
+            .addTo(map);
+            
+            const nearest10 = conventions.slice(0, 10);
+            
+            const nearestHtml = nearest10.map((con, idx) => `
+                <div class="con-item highlighted" 
+                     tabindex="0"
+                     data-con-id="${con.convention_id}"
+                     onclick="showConventionDetail(${con.convention_id})"
+                     onkeypress="if(event.key==='Enter') showConventionDetail(${con.convention_id})">
+                    <h3>${idx + 1}. ${con.name}</h3>
+                    <div class="info">
+                        <span>${con.city}</span>
+                        <span class="distance">${con.distance.toFixed(0)} mi</span>
+                    </div>
+                </div>
+            `).join('');
+            
+            document.getElementById('nearest-list').innerHTML = nearestHtml;
+            
+            nearest10.forEach(con => {
+                const line = L.polyline([
+                    [userLat, userLng],
+                    [con.latitude, con.longitude]
+                ], {
+                    color: '#6B21A8',
+                    weight: 2,
+                    opacity: 0.7,
+                    dashArray: '5, 5'
+                }).addTo(lineLayer);
+                staticLines[con.convention_id] = line;
+            });
+            
+            conventions.forEach(con => {
+                const marker = L.marker([con.latitude, con.longitude], { 
+                    icon: pawIcon,
+                    alt: con.name,
+                    title: con.name
+                })
+                .bindPopup(createPopupContent(con), { maxWidth: 320 })
+                .addTo(markerLayer);
+                
+                marker.on('mouseover', function() {
+                    this.openPopup();
+                    drawAnimatedLine(con.latitude, con.longitude, con.convention_id);
+                });
+
+                let closeTimeout;
+
+                marker.on('mouseout', function() {
+                    if (clickedMarkerId !== con.convention_id) {
+                        closeTimeout = setTimeout(() => {
+                            this.closePopup();
+                            if (hoverLine) {
+                                map.removeLayer(hoverLine);
+                                hoverLine = null;
+                            }
+                            if (staticLines[con.convention_id]) {
+                                staticLines[con.convention_id].addTo(lineLayer);
+                            }
+                        }, 300);
+                    }
+                });
+
+                marker.on('popupopen', function() {
+                    const popup = this.getPopup().getElement();
+                    
+                    popup.addEventListener('mouseenter', () => {
+                        clearTimeout(closeTimeout);
+                    });
+                    
+                    popup.addEventListener('mouseleave', () => {
+                        this.closePopup();
+                        if (hoverLine) {
+                            map.removeLayer(hoverLine);
+                            hoverLine = null;
+                        }
+                        if (staticLines[con.convention_id]) {
+                            staticLines[con.convention_id].addTo(lineLayer);
+                        }
+                    });
+                });
+
+                marker.on('click', () => {
+                    clickedMarkerId = con.convention_id;
+                    map.setView([con.latitude, con.longitude], Math.max(map.getZoom(), 10));
+                    marker.openPopup();
+                    drawAnimatedLine(con.latitude, con.longitude, con.convention_id);
+                });
+                
+                conventionMarkers[con.convention_id] = marker;
+            });
+            
+            const bounds = L.latLngBounds([[userLat, userLng]]);
+            nearest10.forEach(con => bounds.extend([con.latitude, con.longitude]));
+            map.fitBounds(bounds, { padding: [50, 50] });
+        }
+        
+        function createPopupContent(con) {
+            let content = `
+                <div class="popup-title">${con.name}</div>
+                <div class="popup-info"><strong>📅 Date:</strong> ${con.start_date}</div>
+                <div class="popup-info"><strong>📍 Location:</strong> ${con.city}, ${con.state}</div>
+            `;
+            
+            if (con.distance) {
+                content += `<div class="popup-info"><strong>🚗 Distance:</strong> ${con.distance.toFixed(1)} miles</div>`;
+                
+                const gasPrice = con.distance * 0.50;
+                let flightPrice = 0;
+                if (con.distance < 300) {
+                    flightPrice = 0;
+                } else if (con.distance < 1000) {
+                    flightPrice = 200;
+                } else if (con.distance < 2000) {
+                    flightPrice = 350;
+                } else {
+                    flightPrice = 500;
+                }
+                
+                content += `
+                    <div class="popup-section">
+                        <div class="popup-info"><strong>💰 Estimated Travel Costs:</strong></div>
+                        <div class="popup-info">• Gas: $${gasPrice.toFixed(2)}</div>
+                `;
+                
+                if (flightPrice > 0) {
+                    content += `<div class="popup-info">• Flight: ~$${flightPrice} (estimate)</div>`;
+                } else {
+                    content += `<div class="popup-info"><strong>• Within driving distance</strong></div>`;
+                }
+                
+                content += `</div>`;
+                
+                const flightUrl = buildGoogleFlightsUrl(userLat, userLng, con.latitude, con.longitude, con.start_date);
+                content += `<a href="${flightUrl}" target="_blank" class="popup-button">✈️ Check Flights</a>`;
+                const mapsUrl = `https://www.google.com/maps/dir/?api=1&origin=${userLat},${userLng}&destination=${con.latitude},${con.longitude}`;
+                const wazeUrl = `https://waze.com/ul?ll=${con.latitude},${con.longitude}&navigate=yes`;
+
+                content += `<a href="${mapsUrl}" target="_blank" class="popup-button">🗺️ Google Maps</a>`;
+                content += `<a href="${wazeUrl}" target="_blank" class="popup-button">🚗 Waze</a>`;
+            }
+            
+            if (con.last_year_attendance) {
+                content += `<div class="popup-info"><strong>👥 Last Year:</strong> ${con.last_year_attendance.toLocaleString()} attendees</div>`;
+            }
+            
+            content += `<a href="${con.website_url}" target="_blank" class="popup-button">Official Site</a>`;
+            
+            return content;
+        }
+
+        function buildGoogleFlightsUrl(userLat, userLng, conLat, conLng, startDate) {
+            const userAirport = findNearestAirport(userLat, userLng);
+            const conAirport = findNearestAirport(conLat, conLng);
+            
+            // Okay this is annoying me
+            const date = startDate;
+            
+            // Google Flights
+            return `https://www.google.com/travel/flights?q=flights%20from%20${userAirport}%20to%20${conAirport}%20on%20${date}`;
+        }
+
+        function findNearestAirport(lat, lng) {
+            // Major US airport, yes I did have AI help with lat/lng data
+            const airports = [
+                { code: 'TPA', lat: 27.9755, lng: -82.5332, name: 'Tampa' },
+                { code: 'MCO', lat: 28.4312, lng: -81.3081, name: 'Orlando' },
+                { code: 'MIA', lat: 25.7959, lng: -80.2870, name: 'Miami' },
+                { code: 'ATL', lat: 33.6407, lng: -84.4277, name: 'Atlanta' },
+                { code: 'ORD', lat: 41.9742, lng: -87.9073, name: 'Chicago' },
+                { code: 'LAX', lat: 33.9416, lng: -118.4085, name: 'Los Angeles' },
+                { code: 'JFK', lat: 40.6413, lng: -73.7781, name: 'New York' },
+                { code: 'DFW', lat: 32.8998, lng: -97.0403, name: 'Dallas' },
+                { code: 'DEN', lat: 39.8561, lng: -104.6737, name: 'Denver' },
+                { code: 'SFO', lat: 37.6213, lng: -122.3790, name: 'San Francisco' },
+                { code: 'SEA', lat: 47.4502, lng: -122.3088, name: 'Seattle' },
+                { code: 'LAS', lat: 36.0840, lng: -115.1537, name: 'Las Vegas' },
+                { code: 'PHX', lat: 33.4352, lng: -112.0101, name: 'Phoenix' },
+                { code: 'IAH', lat: 29.9902, lng: -95.3368, name: 'Houston' },
+                { code: 'BOS', lat: 42.3656, lng: -71.0096, name: 'Boston' },
+                { code: 'PHL', lat: 39.8744, lng: -75.2424, name: 'Philadelphia' },
+                { code: 'PIT', lat: 40.4939, lng: -80.2329, name: 'Pittsburgh' }
+            ];
+            
+            let closest = airports[0];
+            let minDist = 999999;
+            
+            for (let airport of airports) {
+                const dist = Math.sqrt(
+                    Math.pow(lat - airport.lat, 2) + 
+                    Math.pow(lng - airport.lng, 2)
+                );
+                if (dist < minDist) {
+                    minDist = dist;
+                    closest = airport;
+                }
+            }
+            
+            return closest.code;
+        }
+        
+        function drawAnimatedLine(conLat, conLng, conId) {
+            if (hoverLine) {
+                map.removeLayer(hoverLine);
+            }
+            
+            if (!userLat || !userLng) return;
+                
+            if (staticLines[conId]) {
+                map.removeLayer(staticLines[conId]);
+            }
+
+            hoverLine = L.polyline([
+                [userLat, userLng],
+                [conLat, conLng]
+            ], {
+                color: '#4C1D95',
+                weight: 3,
+                opacity: 0.8,
+                dashArray: '10, 10',
+                className: 'animated-line'
+            }).addTo(map);
+        }
+        
+
+        function showConventionDetail(conId) {
+            const marker = conventionMarkers[conId];
+            if (marker) {
+                const pos = marker.getLatLng();
+                map.setView(pos, 10);
+                marker.openPopup();
+            }
+        }
+        
+        function highlightConvention(conId) {
+            const marker = conventionMarkers[conId];
+            if (marker) marker.setZIndexOffset(2000);
+        }
+        
+        function unhighlightConvention(conId) {
+            const marker = conventionMarkers[conId];
+            if (marker) marker.setZIndexOffset(0);
+        }
+        
+        document.getElementById('location-input').addEventListener('keypress', (e) => {
+            if (e.key === 'Enter') searchConventions();
+        });
+        
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') map.closePopup();
+        });
+        
+        window.addEventListener('DOMContentLoaded', () => {
+            initMap();
+            loadPopularConventions();
+            
+            map.on('click', function() {
+                clickedMarkerId = null;
+            });
+        });
+    </script>
+</body>
+</html>
