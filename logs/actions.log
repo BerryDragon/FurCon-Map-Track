@@ -292,3 +292,5 @@
 2025-12-11T03:11:03.909991 | search | query=None, lat=27.9658533, lng=-82.8001026, results=73
 2025-12-11T03:20:47.183498 | search | query=None, lat=None, lng=None, results=100
 2025-12-11T03:22:47.360372 | search | query=None, lat=27.9658533, lng=-82.8001026, results=73
+2025-12-24T15:03:05.005075 | search | query=None, lat=None, lng=None, results=100
+2025-12-24T15:03:16.116817 | search | query=None, lat=42.3588336, lng=-71.0578303, results=78
